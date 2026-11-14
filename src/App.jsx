@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback, useEffect, useRef, useMemo, useDeferredValue, memo } from "react";
 import "./App.css";
 import { FaInstagram, FaSearch } from "react-icons/fa";
 
@@ -17,8 +17,8 @@ const flowers = [
   { id: 12, name: "Silver Light", price: "₼170", category: "buket", image: "images/Silver Light.jpg.webp" },
   { id: 13, name: "Yellow Love", price: "₼130", category: "kompozisiya", image: "images/Yellow Love.jpg.webp" },
   { id: 14, name: "Mix Bouquet", price: "₼350", category: "buket", image: "images/Mix Bouquet.webp" },
-  { id: 15, name: "Jasmin", price: "₼70", category: "buket", image: "images/Jasmin.webp" },
-  { id: 16, name: "Jasmin Wave", price: "₼200", category: "buket", image: "images/Jasmin Wave.webp" },
+  //{ id: 15, name: "Jasmin", price: "₼70", category: "buket", image: "images/Jasmin.webp" },
+  //{ id: 16, name: "Jasmin Wave", price: "₼200", category: "buket", image: "images/Jasmin Wave.webp" },
   { id: 17, name: "Yellow Dance", price: "₼130", category: "buket", image: "images/130 fdf.jpg.webp" },
   { id: 18, name: "Charm", price: "₼140", category: "kompozisiya", image: "images/Charm.jpg.webp" },
   { id: 19, name: "Green Confused", price: "₼250", category: "kompozisiya", image: "images/Green Confused.jpg.webp" },
@@ -35,7 +35,7 @@ const flowers = [
   { id: 30, name: "Red Dream", price: "₼90", category: "buket", image: "images/Red Dream.webp" },
   { id: 32, name: "Pink Souls", price: "₼155", category: "buket", image: "images/Pink Souls.jpg.webp" },
   { id: 33, name: "Story", price: "₼145", category: "buket", image: "images/Story.jpg.webp" },
-  { id: 34, name: "Time", price: "₼90", category: "buket", image: "images/Time.jpg.webp" },
+  //{ id: 34, name: "Time", price: "₼90", category: "buket", image: "images/Time.jpg.webp" },
   { id: 35, name: "True Love", price: "₼190", category: "kompozisiya", image: "images/True Love.jpg.webp" },
   { id: 36, name: "White Life", price: "₼120", category: "gelin-buketleri", image: "images/White Life.jpg.webp" },
   { id: 37, name: "Yellow Lily", price: "₼100", category: "buket", image: "images/Yellow Lily.jpg.webp" },
@@ -187,12 +187,12 @@ const flowers = [
   { id: 184, name: "White Rift", price: "₼55", category: "buket", image: "images/White Rift.jpg.webp" },
   { id: 185, name: "Lumen", price: "₼95", category: "buket", image: "images/Lumen.jpg.webp" },
   { id: 186, name: "Marble", price: "₼140", category: "buket", image: "images/Marble.jpg.webp" },
-  { id: 187, name: "Mix Red", price: "₼65", category: "buket", image: "images/Mix Red.jpg.webp" },
-  { id: 188, name: "Mix Pink", price: "₼70", category: "buket", image: "images/Mix Pink.jpg.webp" },
+ // { id: 187, name: "Mix Red", price: "₼65", category: "buket", image: "images/Mix Red.jpg.webp" },
+  //{ id: 188, name: "Mix Pink", price: "₼70", category: "buket", image: "images/Mix Pink.jpg.webp" },
   { id: 189, name: "Quill", price: "₼110", category: "buket", image: "images/Quill.jpg.webp" },
   { id: 190, name: "Rune", price: "₼110", category: "buket", image: "images/Rune.jpg.webp" },
   { id: 191, name: "Vireo", price: "₼120", category: "buket", image: "images/Vireo.jpg.webp" },
-  { id: 192, name: "White Jasmine", price: "₼110", category: "buket", image: "images/White Jasmine.jpg.webp" },
+ // { id: 192, name: "White Jasmine", price: "₼110", category: "buket", image: "images/White Jasmine.jpg.webp" },
   { id: 193, name: "Tempest", price: "₼140", category: "buket", image: "images/Tempest.jpg.webp" },
   { id: 194, name: "Prism", price: "₼120", category: "buket", image: "images/Prism.jpg.webp" },
   { id: 195, name: "Red and White Mix", price: "₼130", category: "buket", image: "images/Red and White mix.jpg.webp" },
@@ -218,7 +218,7 @@ const flowers = [
   { id: 215, name: "Her", price: "₼130", category: "buket", image: "images/Her.jpg.webp" },
   { id: 216, name: "Last Night", price: "₼130", category: "buket", image: "images/Last Night.jpg.webp" },
   { id: 218, name: "Simple Bouquet 07", price: "₼65", category: "buket", image: "images/Simple Bouquet 07.webp" },
-  { id: 219, name: "Simple Bouquet 017", price: "₼65", category: "buket", image: "images/Simple Bouquet 017.webp" },
+  //{ id: 219, name: "Simple Bouquet 017", price: "₼65", category: "buket", image: "images/Simple Bouquet 017.webp" },
   { id: 220, name: "Simple Bouquet 04", price: "₼50", category: "buket", image: "images/Simple Bouquet 04.webp" },
   { id: 221, name: "Composition yellow", price: "₼90", category: "kompozisiya", image: "images/Composition yellow .webp" },
   { id: 222, name: "Bouquet 026", price: "₼140", category: "buket", image: "images/Bouquet 026.webp" },
@@ -230,7 +230,7 @@ const flowers = [
   { id: 228, name: "Simple Bouquet O'hara", price: "₼60", category: "buket", image: "images/Simple Bouquet O'hara.webp" },
   { id: 229, name: "Simple Bouquet 05", price: "₼65", category: "buket", image: "images/Simple Bouquet 05.webp" },
   { id: 230, name: "Simple Bouquet 011", price: "₼50", category: "buket", image: "images/Simple Bouquet 011.webp" },
-  { id: 231, name: "Simple Bouquet 03", price: "₼75", category: "buket", image: "images/Simple Bouquet 03.webp" },
+ // { id: 231, name: "Simple Bouquet 03", price: "₼75", category: "buket", image: "images/Simple Bouquet 03.webp" },
   { id: 232, name: "Composition 06", price: "₼110", category: "kompozisiya", image: "images/Composition 06.webp" },
   { id: 233, name: "Juliette 01", price: "₼140", category: "buket", image: "images/Juliette 01.webp" },
   { id: 234, name: "Bouquet 025", price: "₼220", category: "buket", image: "images/Bouquet 025.webp" },
@@ -245,7 +245,7 @@ const flowers = [
   { id: 244, name: "Bouquet 043", price: "₼280", category: "buket", image: "images/Bouquet 043.webp" },
   { id: 245, name: "Bouquet 024", price: "₼210", category: "buket", image: "images/Bouquet 024.webp" },
   { id: 246, name: "Blue Touch", price: "₼300", category: "kompozisiya", image: "images/300 Blue Touch.jpg.jpeg" },
-  { id: 247, name: "Pink Progress", price: "₼110", category: "buket", image: "images/110 Pink Progress.JPG.jpeg" },
+  //{ id: 247, name: "Pink Progress", price: "₼110", category: "buket", image: "images/110 Pink Progress.JPG.jpeg" },
   { id: 248, name: "Europa", price: "₼120", category: "buket", image: "images/120 Europa.jpg.jpeg" },
   { id: 249, name: "Mix World", price: "₼135", category: "buket", image: "images/135 Mix World .JPG.jpeg" },
   { id: 250, name: "Bridal 01", price: "₼150", category: "gelin-buketleri", image: "images/150 Bridal 01.jpg.jpeg" },
@@ -306,7 +306,7 @@ const flowers = [
   { id: 305, name: "Endless", price: "₼90", category: "gelin-buketleri", image: "images/90 Endless .jpg.jpeg" },
   { id: 306, name: "Velvet", price: "₼70", category: "buket", image: "images/70 Velvet.jpg.jpeg" },
   { id: 307, name: "Morning Dew", price: "₼90", category: "buket", image: "images/90 Morning Dew.jpg.jpeg" },
-  { id: 308, name: "Whisper", price: "₼45", category: "buket", image: "images/45 Whisper.jpg.jpeg" },
+ // { id: 308, name: "Whisper", price: "₼45", category: "buket", image: "images/45 Whisper.jpg.jpeg" },
   { id: 309, name: "Eclipse", price: "₼55", category: "buket", image: "images/50 Eclipse.jpg.jpeg" },
   { id: 310, name: "Pearl", price: "₼40", category: "buket", image: "images/40 Pearl.jpg.jpeg" },
   { id: 311, name: "Miracle", price: "₼40", category: "buket", image: "images/40  Miracle.jpg.jpeg" },
@@ -329,7 +329,7 @@ const flowers = [
   { id: 328, name: "Opal", price: "₼50", category: "buket", image: "images/50 Opal.jpg.jpeg" },
   { id: 329, name: "Amber", price: "₼280", category: "buket", image: "images/280 Amber.jpg.jpeg" },
   { id: 330, name: "Faith", price: "₼60", category: "buket", image: "images/60 Faith.jpg.jpeg" },
-  { id: 331, name: "Beloved", price: "₼50", category: "buket", image: "images/50 Beloved.jpg.jpeg" },
+ // { id: 331, name: "Beloved", price: "₼50", category: "buket", image: "images/50 Beloved.jpg.jpeg" },
   { id: 332, name: "Sapphire", price: "₼80", category: "buket", image: "images/80 Sapphire .jpg.jpeg" },
   { id: 333, name: "Secret Garden", price: "₼130", category: "buket", image: "images/130 Secret Garden.jpg.jpeg" },
   { id: 334, name: "Desire", price: "₼145", category: "buket", image: "images/145 Desire.jpg.jpeg" },
@@ -366,7 +366,7 @@ const flowers = [
   { id: 366, name: "Meringue", price: "₼200", category: "buket", image: "images/200 Meringue.jpg.jpeg" },
   { id: 367, name: "Biscuit", price: "₼135", category: "buket", image: "images/135 Biscuit .jpg.jpeg" },
   { id: 368, name: "Cassis", price: "₼185", category: "buket", image: "images/185 Cassis .jpg.jpeg" },
-  { id: 369, name: "Fleur", price: "₼210", category: "buket", image: "images/210 Fleur .jpg.jpeg" },
+ // { id: 369, name: "Fleur", price: "₼210", category: "buket", image: "images/210 Fleur .jpg.jpeg" },
   { id: 370, name: "Pistachio", price: "₼150", category: "buket", image: "images/150 Pistachio .jpg.jpeg" },
   { id: 371, name: "Plum", price: "₼55", category: "buket", image: "images/55 Plum .jpg.jpeg" },
   { id: 372, name: "Mimoza", price: "₼250", category: "buket", image: "images/250 Mimoza .jpg.jpeg" },
@@ -422,7 +422,7 @@ const flowers = [
   { id: 423, name: "Oryn", price: "₼240", category: "buket", image: "images/240 Oryn   .jpg" },
   { id: 424, name: "Solune", price: "₼135", category: "buket", image: "images/135  Solune   .jpg" },
   { id: 425, name: "Nuvé", price: "₼290", category: "buket", image: "images/290 Nuvé.jpg" },
-  { id: 426, name: "Aurelle Mini", price: "₼100", category: "buket", image: "images/100  Aurelle .jpg" },
+ // { id: 426, name: "Aurelle Mini", price: "₼100", category: "buket", image: "images/100  Aurelle .jpg" },
   { id: 427, name: "Elowen", price: "₼200", category: "kompozisiya", image: "images/200  Elowen .jpg" },
   { id: 428, name: "Veyra", price: "₼750", category: "buket", image: "images/750 Veyra .jpg" },
   { id: 429, name: "Isola", price: "₼175", category: "buket", image: "images/175 Isola .jpg" },
@@ -437,6 +437,42 @@ const flowers = [
   { id: 440, name: "Nacre", price: "₼300", category: "buket", image: "images/300  Nacre  .jpg" },
   { id: 441, name: "Ombra", price: "₼140", category: "buket", image: "images/140  Ombra    .jpg" }
 ];
+// Kart üçün kiçik (560px), modal üçün orta (1400px) webp versiyalar: `python tools/make-thumbs.py`
+const thumbSrc = (p) => encodeURI("/" + p.replace(/^images\//, "images/thumbs/") + ".webp");
+const viewSrc = (p) => encodeURI("/" + p.replace(/^images\//, "images/view/") + ".webp");
+
+const getPriceNumber = (price) => Number(price.replace("₼", "").replace(",", "."));
+
+// Qiymət, kiçik hərfli ad və şəkil yolları bir dəfə hesablanır (hər render-də yox)
+const items = flowers.map((f) => ({
+  ...f,
+  priceNum: getPriceNumber(f.price),
+  nameLower: f.name.toLowerCase(),
+  thumb: thumbSrc(f.image),
+}));
+const itemByImage = new Map(items.map((f) => [f.image, f]));
+
+const PAGE_SIZE = 36;
+
+const FlowerCard = memo(function FlowerCard({ flower, onOpen }) {
+  return (
+    <div className="card" onClick={() => onOpen(flower)}>
+      <img
+        src={flower.thumb}
+        alt={flower.name}
+        width="270"
+        height="320"
+        loading="lazy"
+        decoding="async"
+      />
+      <div className="card-content">
+        <h3>{flower.name}</h3>
+        <div className="price">{flower.price}</div>
+      </div>
+    </div>
+  );
+});
+
 const categories = [
   { key: "buket", label: "Buketlər", img: "images/Buketlər.webp" },
   { key: "kompozisiya", label: "Kompozisiyalar", img: "images/Kompozisiyalar.webp" },
@@ -454,32 +490,48 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
 
-  const getPriceNumber = (price) => {
-    return Number(price.replace("₼", "").replace(",", "."));
-  };
-  const filtered = flowers.filter((f) => {
-    const price = getPriceNumber(f.price);
+  // Yazı yazarkən UI donmasın deyə dəyərlər gecikdirilir
+  const dMin = useDeferredValue(minPrice);
+  const dMax = useDeferredValue(maxPrice);
+  const dQuery = useDeferredValue(searchQuery);
 
-    const categoryMatch =
-      !activeCategory || f.category === activeCategory;
+  const filtered = useMemo(() => {
+    const q = dQuery.trim().toLowerCase();
+    const min = dMin === "" ? null : Number(dMin);
+    const max = dMax === "" ? null : Number(dMax);
+    const list = items.filter(
+      (f) =>
+        (!activeCategory || f.category === activeCategory) &&
+        (min === null || f.priceNum >= min) &&
+        (max === null || f.priceNum <= max) &&
+        (!q || f.nameLower.includes(q))
+    );
+    if (sortOrder === "asc") list.sort((a, b) => a.priceNum - b.priceNum);
+    else if (sortOrder === "desc") list.sort((a, b) => b.priceNum - a.priceNum);
+    return list;
+  }, [activeCategory, dMin, dMax, dQuery, sortOrder]);
 
-    const minMatch =
-      !minPrice || price >= Number(minPrice);
+  // Kartlar hissə-hissə render olunur (DOM və şəkil sorğuları azalır)
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const sentinelRef = useRef(null);
 
-    const maxMatch =
-      !maxPrice || price <= Number(maxPrice);
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [activeCategory, dMin, dMax, dQuery, sortOrder]);
 
-    const searchMatch =
-      !searchQuery.trim() ||
-      f.name.toLowerCase().includes(searchQuery.trim().toLowerCase());
-
-    return categoryMatch && minMatch && maxMatch && searchMatch;
-  });   
-  if (sortOrder === "asc") {
-    filtered.sort((a, b) => getPriceNumber(a.price) - getPriceNumber(b.price));
-  } else if (sortOrder === "desc") {
-    filtered.sort((a, b) => getPriceNumber(b.price) - getPriceNumber(a.price));
-  }
+  const hasMore = visibleCount < filtered.length;
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el || !hasMore) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) setVisibleCount((c) => c + PAGE_SIZE);
+      },
+      { rootMargin: "900px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [hasMore, visibleCount]);
 
   const handleCategoryClick = useCallback((key) => {
     setActiveCategory(key);
@@ -534,7 +586,7 @@ export default function App() {
                   data-category={cat.key}
                   onClick={() => handleCategoryClick(cat.key)}
                 >
-                  <img src={cat.img} alt={cat.label} loading="lazy" decoding="async" />
+                  <img src={thumbSrc(cat.img)} alt={cat.label} width="270" height="320" decoding="async" />
                 </div>
               ))}
 
@@ -598,29 +650,14 @@ export default function App() {
           <div className="section-title" />
 
           <div className="catalog-grid" id="catalogGrid">
-            {filtered.map(flower => (
-              <div
-                key={flower.id}
-                className="card"
-                onClick={() => handleCardClick(flower)}
-              >
-                <img
-                  src={flower.image}
-                  alt={flower.name}
-                  loading="lazy"
-                  decoding="async"
-                  fetchpriority="high"
-                />
-                <div className="card-content">
-                  <h3>{flower.name}</h3>
-                  <div className="price">{flower.price}</div>
-                </div>
-              </div>
+            {filtered.slice(0, visibleCount).map((flower) => (
+              <FlowerCard key={flower.id} flower={flower} onOpen={handleCardClick} />
             ))}
             {filtered.length === 0 && (
               <p className="no-results">Nəticə tapılmadı.</p>
             )}
           </div>
+          {hasMore && <div ref={sentinelRef} style={{ height: 1 }} aria-hidden="true" />}
         </div>
       </section>
       {/* FOOTER */}
@@ -671,18 +708,22 @@ export default function App() {
         </div>
       </footer>
        {modalSrc && (() => {
-        const selectedFlower = flowers.find(f => f.image === modalSrc);
-const flowerName = selectedFlower ? selectedFlower.name : "Kataloq məhsulu";
-const flowerPrice = selectedFlower ? selectedFlower.price : "";
-const imageUrl = selectedFlower 
-  ? `${window.location.origin}/${encodeURI(selectedFlower.image)}` 
-  : "";
-const messageText = `Salam! Panthera kataloqundan bu məhsulla maraqlanıram:\n\nMəhsul: ${flowerName}\nQiymət: ${flowerPrice}\nLink: ${imageUrl}`;
-const whatsappUrl = `https://api.whatsapp.com/send?phone=994773040303&text=${encodeURIComponent(messageText)}`;
+        const selectedFlower = itemByImage.get(modalSrc);
+        const flowerName = selectedFlower ? selectedFlower.name : "Kataloq məhsulu";
+        const flowerPrice = selectedFlower ? selectedFlower.price : "";
+        const fullUrl = viewSrc(modalSrc);
+        const imageUrl = `${window.location.origin}${fullUrl}`;
+        const messageText = `Salam! Panthera kataloqundan bu məhsulla maraqlanıram:\n\nMəhsul: ${flowerName}\nQiymət: ${flowerPrice}\nLink: ${imageUrl}`;
+        const whatsappUrl = `https://api.whatsapp.com/send?phone=994773040303&text=${encodeURIComponent(messageText)}`;
         return (
           <div className="image-modal active" onClick={closeModal}>
             <div className="modal-content-wrapper" onClick={(e) => e.stopPropagation()}>
-              <img src={modalSrc} alt="" loading="lazy" decoding="async" />
+              <img
+                src={fullUrl}
+                alt={flowerName}
+                decoding="async"
+                fetchPriority="high"
+              />
               {/* WhatsApp ilə Sifariş Et Düyməsi */}
               <a
                 href={whatsappUrl}

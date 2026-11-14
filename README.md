@@ -64,3 +64,14 @@ Vite-də `public/` qovluğundakı fayllar `/images/fayl.png` kimi birbaşa əlç
 ```bash
 npm run build
 ```
+
+## Performans: şəkil optimallaşdırması
+
+Kartlarda tam ölçülü şəkil yox, kiçik versiya (`public/images/thumbs`, 560px), modalda orta versiya
+(`public/images/view`, 1400px) göstərilir. Yeni şəkil `public/images/` qovluğuna əlavə edildikdən sonra:
+
+```bash
+python tools/make-thumbs.py   # Pillow lazımdır: pip install pillow
+```
+
+Skript yalnız yeni/dəyişən şəkilləri emal edir, orijinallara toxunmur. Yaranan `thumbs/` və `view/` fayllarını da commit et.
