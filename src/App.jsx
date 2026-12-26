@@ -435,7 +435,32 @@ const flowers = [
   { id: 437, name: "Velora", price: "₼120", category: "buket", image: "images/120 Velora   .jpg" },
   { id: 438, name: "Serein", price: "₼150", category: "kompozisiya", image: "images/150  Serein  .jpg" },
   { id: 440, name: "Nacre", price: "₼300", category: "buket", image: "images/300  Nacre  .jpg" },
-  { id: 441, name: "Ombra", price: "₼140", category: "buket", image: "images/140  Ombra    .jpg" }
+  { id: 441, name: "Ombra", price: "₼140", category: "buket", image: "images/140  Ombra    .jpg" },
+  // Yeni əlavə olunanlar: qiymətləri dəyiş (₼0)
+  { id: 442, name: "Ember", price: "₼120", category: "buket", image: "images/Ember.jpg" },
+  { id: 443, name: "Fuchsia Lily", price: "₼150", category: "buket", image: "images/Fuchsia Lily.jpg" },
+  { id: 444, name: "Orchid Muse", price: "₼180", category: "buket", image: "images/Orchid Muse.jpg" },
+  { id: 445, name: "Blush Veil", price: "₼95", category: "buket", image: "images/Blush Veil.jpg" },
+  { id: 446, name: "Pink Symphony", price: "₼220", category: "buket", image: "images/Pink Symphony.jpg" },
+  { id: 447, name: "Coral Kiss", price: "₼160", category: "buket", image: "images/Coral Kiss.jpg" },
+  { id: 448, name: "Forever Starts Today", price: "₼90", category: "buket", image: "images/Forever Starts Today.jpg" },
+  { id: 449, name: "Rosalie", price: "₼150", category: "buket", image: "images/Rosalie.jpg" },
+  { id: 450, name: "Bella Basket", price: "₼300", category: "kompozisiya", image: "images/Bella Basket.jpg" },
+  { id: 451, name: "Rose Cloud", price: "₼250", category: "buket", image: "images/Rose Cloud.jpg" },
+  { id: 452, name: "Raspberry Cloud", price: "₼170", category: "buket", image: "images/Raspberry Cloud.jpg" },
+  { id: 453, name: "Winter Magic", price: "₼110", category: "buket", image: "images/Winter Magic.jpg" },
+  { id: 454, name: "Red Passion", price: "₼200", category: "buket", image: "images/Red Passion.jpg" },
+  { id: 455, name: "Autumn Blush", price: "₼300", category: "buket", image: "images/Autumn Blush.jpg" },
+  { id: 456, name: "Mother's Love", price: "₼110", category: "buket", image: "images/Mothers Love.jpg" },
+  { id: 457, name: "Midnight Blush", price: "₼150", category: "buket", image: "images/Midnight Blush.jpg" },
+  { id: 458, name: "Lily Basket", price: "₼200", category: "kompozisiya", image: "images/Lily Basket.jpg" },
+  { id: 459, name: "Scorpio", price: "₼140", category: "kompozisiya", image: "images/Scorpio.jpg" },
+  { id: 460, name: "Penguin Love", price: "₼190", category: "buket", image: "images/Penguin Love.jpg" },
+  { id: 461, name: "Pink Panthera", price: "₼450", category: "kompozisiya", image: "images/Pink Panthera.jpg" },
+  { id: 462, name: "Spring Basket", price: "₼400", category: "kompozisiya", image: "images/Spring Basket.jpg" },
+  { id: 463, name: "Rose Basket", price: "₼200", category: "kompozisiya", image: "images/Rose Basket.jpg" },
+  { id: 464, name: "Crimson Vase", price: "₼200", category: "kompozisiya", image: "images/Crimson Vase.jpg" },
+  { id: 465, name: "Cream Cloud", price: "₼200", category: "buket", image: "images/Cream Cloud.jpg" },
 ];
 // Kart üçün kiçik (560px), modal üçün orta (1400px) webp versiyalar: `python tools/make-thumbs.py`
 const thumbSrc = (p) => encodeURI("/" + p.replace(/^images\//, "images/thumbs/") + ".webp");
